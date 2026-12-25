@@ -1,7 +1,21 @@
+# OS and editor files
 .DS_Store
+.vscode/
+.idea/
+
+# Local AI-assistant and planning folders (kept on this machine, not in the public repo)
+.kiro/
+.claude/
+StarterPack/
+
+# Dependencies and logs
 node_modules/
 npm-debug.log*
+
+# Local settings and secrets (the example file stays)
 .env
+.env.*
+!.env.example
 
 # Generated verification screenshots
 *.png
