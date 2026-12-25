@@ -1413,3 +1413,152 @@ body {
     color: #F5F1EB;
   }
 }
+
+/* ── Header: GitHub button + Get in Touch (matches the Financial Fortress page) ── */
+.ff-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ff-nav-cta {
+  background: var(--gold);
+  color: var(--navy);
+  white-space: nowrap;
+}
+.ff-nav-cta:hover {
+  background: #b8963e;
+}
+.gh-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgba(26, 26, 36, 0.2);
+  border-radius: 6px;
+  color: #3a3830;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.gh-btn:hover,
+.gh-btn:focus-visible {
+  color: var(--navy);
+  border-color: var(--gold);
+  background: #fff;
+}
+.gh-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.gh-btn svg { flex-shrink: 0; }
+.gh-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 8px;
+  border-left: 1px solid rgba(26, 26, 36, 0.15);
+  font-variant-numeric: tabular-nums;
+}
+.gh-count[hidden] { display: none; }
+.gh-count svg { color: var(--gold-dark); }
+.gh-tip {
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  white-space: nowrap;
+  background: var(--navy);
+  color: var(--cream);
+  font-size: 12px;
+  font-weight: 400;
+  padding: 6px 10px;
+  border-radius: 6px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.15s, transform 0.15s;
+}
+.gh-btn:hover .gh-tip,
+.gh-btn:focus-visible .gh-tip {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Fields: inputs keep their own height; links and labels readable and tappable ── */
+.field { align-content: start; }
+.comm-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  padding: 10px 4px;
+  margin: -10px 0 -10px 2px;
+}
+.adr-badge,
+.tt-label { font-size: 0.75rem; }
+
+/* ── Header action buttons: one height, no wrapping inside a button ── */
+.sl-header-actions { flex-wrap: wrap; row-gap: 10px; }
+.sl-btn-ghost,
+.sl-btn-solid {
+  min-height: 40px;
+  white-space: nowrap;
+}
+.reaction-btn {
+  min-width: 40px;
+  min-height: 40px;
+  justify-content: center;
+  padding: 8px;
+}
+
+@media (max-width: 640px) {
+  .ff-nav { padding: 0 16px; }
+  /* GitHub button collapses to its mark */
+  .gh-btn { width: 40px; height: 40px; padding: 0; justify-content: center; border-color: transparent; }
+  .gh-label, .gh-count { display: none; }
+  .sl-btn-ghost,
+  .sl-btn-solid { padding: 8px 12px; }
+  .reaction-divider { display: none; }
+  /* two-column quantity row: reserve two label lines so inputs line up */
+  .setup-grid .field > span:first-child { min-height: 2.6em; align-items: flex-end; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .ff-nav-cta { background: var(--gold); color: var(--navy); }
+  .ff-nav-cta:hover { background: #b8963e; }
+  .gh-btn { color: #a09880; border-color: rgba(255, 255, 255, 0.18); }
+  .gh-btn:hover,
+  .gh-btn:focus-visible { color: var(--cream); border-color: var(--gold); background: rgba(255, 255, 255, 0.04); }
+  .gh-count { border-left-color: rgba(255, 255, 255, 0.15); }
+  .gh-count svg { color: var(--gold); }
+  .gh-tip { background: var(--cream); color: var(--navy); }
+}
+@media (prefers-color-scheme: dark) and (max-width: 640px) {
+  .gh-btn { border-color: transparent; }
+}
+
+/* Narrowest phones: the header can't fit the wordmark, GitHub and Get in Touch,
+   so the GitHub mark moves next to the like buttons. */
+.ff-nav-name { white-space: nowrap; }
+.gh-inline { display: none; }
+@media (max-width: 380px) {
+  .ff-nav .gh-btn { display: none; }
+  .gh-inline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-left: auto;
+    border-radius: 6px;
+    color: var(--ink-secondary);
+  }
+  .gh-inline:hover { color: var(--navy); }
+}
+@media (max-width: 340px) {
+  .ff-nav { padding: 0 12px; }
+  .ff-nav-name { font-size: 16px; }
+  .ff-nav-cta { padding: 9px 14px; }
+}
