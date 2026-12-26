@@ -9,7 +9,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Invalid payload' });
     }
 
-    const upstream = await fetch('https://www.mj-labs.dev/api/react', {
+    const upstream = await fetch('https://mj-labs.dev/api/react', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ slug, type }),

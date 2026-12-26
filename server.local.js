@@ -207,7 +207,7 @@ const server = http.createServer(async (req, res) => {
     req.on('end', async () => {
       try {
         const { slug, type } = JSON.parse(body);
-        const upstream = await fetch('https://www.mj-labs.dev/api/react', {
+        const upstream = await fetch('https://mj-labs.dev/api/react', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ slug, type }),
